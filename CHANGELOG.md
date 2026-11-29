@@ -7,6 +7,18 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-11-29
+
+### Added
+- **Input board lights up under the pointer:** the bed under a mouse or pen
+  gets a crisp white rim with a soft halo and a breath of light inside, and
+  its number glows. M3 Expressive effects motion: on with the effects-fast
+  spring (~140 ms, no overshoot), off over 700 ms on standard-accelerate, so
+  the bed stays lit and then lets go — a quick sweep leaves a short trail.
+  The lights are one layer above all beds (`BoardFace hoverGlow`, state from
+  pointer events; touch is ignored, a tap would stick); the old
+  `hover:opacity-80` dimming is gone. Reduced motion: no transition.
+
 ## [0.51.0] - 2026-11-23
 
 ### Changed

@@ -473,6 +473,37 @@ textarea {
               opacity var(--m3-dur-short-2) var(--m3-ease-standard);
 }
 .m3-board-segment:active { opacity: 0.6; }
+
+/* Input board hover (0.52.0): the bed under a mouse/pen gets a white rim with a
+   soft halo, and its number lights up. M3 Expressive effects motion — on fast
+   (effects-fast spring, no overshoot), off slow over 700 ms on
+   standard-accelerate, so the bed stays lit and then lets go: a quick sweep
+   leaves a short trail. A transition runs with the TARGET state's timing, so
+   `.is-on` carries the fade-in and the base rule the fade-out. The state comes
+   from pointer events (touch is ignored in BoardFace — a tap would stick). */
+.sotd-bed-glow {
+  opacity: 0;
+  transition: opacity var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate);
+}
+.sotd-bed-glow.is-on {
+  opacity: 1;
+  transition: opacity var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast);
+}
+.sotd-bed-number {
+  transition: fill var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate),
+              filter var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate);
+}
+.sotd-bed-number.is-on {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.9));
+  transition: fill var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast),
+              filter var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sotd-bed-glow, .sotd-bed-glow.is-on,
+  .sotd-bed-number, .sotd-bed-number.is-on { transition: none; }
+}
+
 .m3-board-hit { animation: m3-breathe calc(var(--m3-dur-xlong-2) * 2) var(--m3-ease-standard) infinite; }
 
 /* ----------------------------------------------------------------------------

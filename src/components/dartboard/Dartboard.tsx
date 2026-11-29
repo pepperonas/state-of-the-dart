@@ -48,7 +48,7 @@ const Dartboard: React.FC<DartboardProps> = ({
 
   /** Press feedback always, a slow breathe while part of a suggested route. */
   const segmentClass = (highlighted: boolean) =>
-    ['m3-board-segment', interactive ? 'cursor-pointer hover:opacity-80' : '', highlighted ? 'm3-board-hit' : '']
+    ['m3-board-segment', interactive ? 'cursor-pointer' : '', highlighted ? 'm3-board-hit' : '']
       .filter(Boolean)
       .join(' ');
 
@@ -65,6 +65,7 @@ const Dartboard: React.FC<DartboardProps> = ({
       aria-label={t('dartboard.label')}
     >
       <BoardFace
+        hoverGlow={interactive}
         bed={(segment, multiplier, zone) => {
           const route = inList(highlightedSegments, segment, multiplier, zone);
           // The main route wins where both routes use the same bed.
