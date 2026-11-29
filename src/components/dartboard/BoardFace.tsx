@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 import { BOARD_ORDER } from '../../utils/heatmap';
 import { RINGS, NUMBER_RADIUS, bedAngles, wedgePath, discPath } from '../../utils/boardGeometry';
 
@@ -28,6 +28,8 @@ export interface BedProps {
 interface BoardFaceProps {
   /** Override fill / add handlers per bed; return nothing for the plain board. */
   bed?: (segment: number, multiplier: 1 | 2 | 3, zone: BedZone) => BedProps | undefined;
+  /** Input board: the bed under a mouse/pen gets a white rim with a halo, its number lights up (motion.css `.sotd-bed-glow`). */
+  hoverGlow?: boolean;
 }
 
 const pt = (r: number, deg: number) => {
@@ -35,12 +37,29 @@ const pt = (r: number, deg: number) => {
   return { x: r * Math.cos(a), y: r * Math.sin(a) };
 };
 
-const BoardFace: React.FC<BoardFaceProps> = ({ bed }) => {
-  const lightId = `board-light-${useId().replace(/:/g, '')}`;
+const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
+  const uid = useId().replace(/:/g, '');
+  const lightId = `board-light-${uid}`;
+  const haloId = `board-halo-${uid}`;
+  // The bed under a hovering pointer (mouse/pen — a touch would leave it stuck).
+  const [hot, setHot] = useState<string | null>(null);
+  const glows: { key: string; segment: number; d: string; evenodd: boolean }[] = [];
   const props = (segment: number, multiplier: 1 | 2 | 3, zone: BedZone, base: string) => {
     const p = bed?.(segment, multiplier, zone);
-    return { fill: p?.fill ?? base, className: p?.className, onClick: p?.onClick };
+    const className = [hoverGlow ? 'sotd-bed' : '', p?.className ?? ''].filter(Boolean).join(' ') || undefined;
+    return { fill: p?.fill ?? base, className, onClick: p?.onClick };
   };
+  const bedPath = (d: string, segment: number, multiplier: 1 | 2 | 3, zone: BedZone, base: string, evenodd = false) => {
+    const key = `${segment}-${zone}`;
+    if (hoverGlow) glows.push({ key, segment, d, evenodd });
+    const hover = hoverGlow ? {
+      'data-bed': key,
+      onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== 'touch') setHot(key); },
+      onPointerLeave: () => setHot(h => (h === key ? null : h)),
+    } : {};
+    return <path key={zone} d={d} fillRule={evenodd ? 'evenodd' : undefined} {...props(segment, multiplier, zone, base)} {...hover} />;
+  };
+  const hotSegment = hot ? Number(hot.split('-')[0]) : null;
 
   return (
     <g>
@@ -50,6 +69,11 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed }) => {
           <stop offset="55%" stopColor="#ffffff" stopOpacity={0} />
           <stop offset="100%" stopColor="#000000" stopOpacity={0.35} />
         </radialGradient>
+        {hoverGlow && (
+          <filter id={haloId} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.2" />
+          </filter>
+        )}
       </defs>
       <circle r={SURROUND_RADIUS} fill={BOARD_COLORS.surround} />
       {BOARD_ORDER.map((seg, i) => {
@@ -59,15 +83,15 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed }) => {
         const ring = dark ? BOARD_COLORS.red : BOARD_COLORS.green;
         return (
           <g key={seg}>
-            <path d={wedgePath(start, end, RINGS.outerBull, RINGS.tripleInner)} {...props(seg, 1, 'inner-single', single)} />
-            <path d={wedgePath(start, end, RINGS.tripleInner, RINGS.tripleOuter)} {...props(seg, 3, 'triple', ring)} />
-            <path d={wedgePath(start, end, RINGS.tripleOuter, RINGS.doubleInner)} {...props(seg, 1, 'outer-single', single)} />
-            <path d={wedgePath(start, end, RINGS.doubleInner, RINGS.doubleOuter)} {...props(seg, 2, 'double', ring)} />
+            {bedPath(wedgePath(start, end, RINGS.outerBull, RINGS.tripleInner), seg, 1, 'inner-single', single)}
+            {bedPath(wedgePath(start, end, RINGS.tripleInner, RINGS.tripleOuter), seg, 3, 'triple', ring)}
+            {bedPath(wedgePath(start, end, RINGS.tripleOuter, RINGS.doubleInner), seg, 1, 'outer-single', single)}
+            {bedPath(wedgePath(start, end, RINGS.doubleInner, RINGS.doubleOuter), seg, 2, 'double', ring)}
           </g>
         );
       })}
-      <path d={discPath(RINGS.bull, RINGS.outerBull)} fillRule="evenodd" {...props(25, 1, 'outer-bull', BOARD_COLORS.green)} />
-      <path d={discPath(0, RINGS.bull)} {...props(25, 2, 'bull', BOARD_COLORS.red)} />
+      {bedPath(discPath(RINGS.bull, RINGS.outerBull), 25, 1, 'outer-bull', BOARD_COLORS.green, true)}
+      {bedPath(discPath(0, RINGS.bull), 25, 2, 'bull', BOARD_COLORS.red)}
       {/* Spider wire */}
       <g stroke={BOARD_COLORS.wire} strokeWidth={0.45} fill="none" opacity={0.7} pointerEvents="none">
         {[RINGS.outerBull, RINGS.tripleInner, RINGS.tripleOuter, RINGS.doubleInner, RINGS.doubleOuter].map(r => <circle key={r} r={r} />)}
@@ -77,12 +101,25 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed }) => {
           return <line key={seg} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
         })}
       </g>
+      {/* Hover light: a white rim with a soft halo and a breath of light inside.
+          One layer over all beds, so no neighbour paints over the outer half of the rim. */}
+      {hoverGlow && (
+        <g pointerEvents="none" aria-hidden="true">
+          {glows.map(g => (
+            <g key={g.key} data-glow={g.key} className={`sotd-bed-glow${hot === g.key ? ' is-on' : ''}`}>
+              <path d={g.d} fillRule={g.evenodd ? 'evenodd' : undefined} fill="#ffffff" fillOpacity={0.07} />
+              <path d={g.d} fill="none" stroke="#ffffff" strokeWidth={2.2} strokeOpacity={0.55} strokeLinejoin="round" filter={`url(#${haloId})`} />
+              <path d={g.d} fill="none" stroke="#ffffff" strokeWidth={0.9} strokeLinejoin="round" />
+            </g>
+          ))}
+        </g>
+      )}
       {BOARD_ORDER.map(seg => {
         const { start, end } = bedAngles(seg);
         const p = pt(NUMBER_RADIUS, (start + end) / 2);
         return (
           <text key={seg} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fill={BOARD_COLORS.number}
-            pointerEvents="none"
+            pointerEvents="none" className={hoverGlow ? `sotd-bed-number${hotSegment === seg ? ' is-on' : ''}` : undefined}
             style={{ fontFamily: 'var(--sotd-font-display)', fontSize: 12, letterSpacing: '0.02em' }}>
             {seg}
           </text>

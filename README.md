@@ -71,7 +71,7 @@
   <!-- ── Highlights ───────────────────────────────────────────── -->
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" /></a>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.51.0-3b82f6?style=for-the-badge" alt="Version" /></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-0.52.0-3b82f6?style=for-the-badge" alt="Version" /></a>
     <a href="https://stateofthedart.com"><img src="https://img.shields.io/badge/PWA-installable_%C2%B7_offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" /></a>
     <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" /></a>
     <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
@@ -928,6 +928,10 @@ Contributions sind willkommen! Bitte:
 ---
 
 ## 📝 Changelog
+
+### v0.52.0 (29. November 2026) - Die Scheibe leuchtet unter der Maus
+
+Wer am Computer mit der Maus über die Eingabe-Scheibe fährt, sieht das Feld darunter mit einem weißen, leuchtenden Rand aufscheinen, die Zahl des Segments leuchtet mit. Das Leuchten kommt schnell und verglimmt langsam, so sieht man auch beim schnellen Wechseln, wo der Zeiger gerade war. Auf Handy und Tablet gibt es kein Leuchten, dort würde es nach dem Antippen hängen bleiben. Mit reduzierter Bewegung erscheint es ohne Überblendung.
 
 ### v0.51.0 (23. November 2026) - Eine Dartscheibe, echte Pfeile
 
