@@ -65,7 +65,7 @@ describe('Dartboard hover light', () => {
   it('draws the rim in yellow to orange', () => {
     const { container } = render(<Dartboard interactive />);
     const stops = [...container.querySelectorAll('radialGradient[id^="board-amber"] stop')].map(s => s.getAttribute('stop-color'));
-    expect(stops).toEqual(['#ffe066', '#ff8a1f']);
+    expect(stops).toEqual(['#fff38a', '#ffc93a']);
     expect(container.querySelector('.sotd-bed-rim')!.getAttribute('stroke')).toMatch(/^url\(#board-amber/);
   });
 });

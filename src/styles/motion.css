@@ -491,11 +491,11 @@ textarea {
 }
 .sotd-bed-wash { fill-opacity: 0.1; }
 /* While the pointer stays, the rim breathes: halo and wash swell and ebb. */
-.sotd-bed-glow.is-on .sotd-bed-halo { animation: sotd-bed-pulse 1.3s var(--m3-ease-standard) infinite alternate; }
-.sotd-bed-glow.is-on .sotd-bed-wash { animation: sotd-bed-wash-pulse 1.3s var(--m3-ease-standard) infinite alternate; }
+.sotd-bed-glow.is-on .sotd-bed-halo { animation: sotd-bed-pulse 0.7s var(--m3-ease-standard) infinite alternate; }
+.sotd-bed-glow.is-on .sotd-bed-wash { animation: sotd-bed-wash-pulse 0.7s var(--m3-ease-standard) infinite alternate; }
 @keyframes sotd-bed-pulse {
-  from { opacity: 0.35; stroke-width: 2px; }
-  to   { opacity: 1;    stroke-width: 4px; }
+  from { opacity: 0.4; stroke-width: 1.2px; }
+  to   { opacity: 1;   stroke-width: 2.4px; }
 }
 @keyframes sotd-bed-wash-pulse {
   from { fill-opacity: 0.06; }
@@ -506,8 +506,8 @@ textarea {
               filter var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate);
 }
 .sotd-bed-number.is-on {
-  fill: #ffd54a;
-  filter: drop-shadow(0 0 2px rgb(255 138 31 / 0.95));
+  fill: #ffe45c;
+  filter: drop-shadow(0 0 1.5px rgb(255 200 40 / 0.95));
   transition: fill var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast),
               filter var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast);
 }
