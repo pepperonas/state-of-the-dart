@@ -28,7 +28,7 @@ export interface BedProps {
 interface BoardFaceProps {
   /** Override fill / add handlers per bed; return nothing for the plain board. */
   bed?: (segment: number, multiplier: 1 | 2 | 3, zone: BedZone) => BedProps | undefined;
-  /** Input board: the bed under a mouse/pen gets a yellow/orange rim whose halo pulses, its number lights up (motion.css `.sotd-bed-glow`). */
+  /** Input board: the bed under a mouse/pen gets a white hairline whose halo pulses, its number lights up (motion.css `.sotd-bed-glow`). */
   hoverGlow?: boolean;
 }
 
@@ -41,7 +41,6 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
   const uid = useId().replace(/:/g, '');
   const lightId = `board-light-${uid}`;
   const haloId = `board-halo-${uid}`;
-  const amberId = `board-amber-${uid}`;
   // The bed under a hovering pointer (mouse/pen — a touch would leave it stuck).
   const [hot, setHot] = useState<string | null>(null);
   const glows: { key: string; segment: number; d: string; evenodd: boolean }[] = [];
@@ -72,15 +71,8 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
         </radialGradient>
         {hoverGlow && (
           <filter id={haloId} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="1.6" />
+            <feGaussianBlur stdDeviation="1.8" />
           </filter>
-        )}
-        {hoverGlow && (
-          /* Yellow at the bull, orange at the double ring — every bed gets its own shade of the same light. */
-          <radialGradient id={amberId} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
-            <stop offset="0%" stopColor="#fff38a" />
-            <stop offset="100%" stopColor="#ffc93a" />
-          </radialGradient>
         )}
       </defs>
       <circle r={SURROUND_RADIUS} fill={BOARD_COLORS.surround} />
@@ -109,15 +101,17 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
           return <line key={seg} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
         })}
       </g>
-      {/* Hover light: a yellow-to-orange rim with a halo that pulses while the pointer stays.
+      {/* Hover light: a white hairline on a dark keyline (reads on cream and black alike) with a
+          white halo that breathes evenly while the pointer stays.
           One layer over all beds, so no neighbour paints over the outer half of the rim. */}
       {hoverGlow && (
         <g pointerEvents="none" aria-hidden="true">
           {glows.map(g => (
             <g key={g.key} data-glow={g.key} className={`sotd-bed-glow${hot === g.key ? ' is-on' : ''}`}>
-              <path className="sotd-bed-wash" d={g.d} fillRule={g.evenodd ? 'evenodd' : undefined} fill={`url(#${amberId})`} />
-              <path className="sotd-bed-halo" d={g.d} fill="none" stroke="#ffd84a" strokeWidth={1.8} strokeLinejoin="round" filter={`url(#${haloId})`} />
-              <path className="sotd-bed-rim" d={g.d} fill="none" stroke={`url(#${amberId})`} strokeWidth={0.8} strokeLinejoin="round" />
+              <path className="sotd-bed-wash" d={g.d} fillRule={g.evenodd ? 'evenodd' : undefined} fill="#ffffff" />
+              <path className="sotd-bed-halo" d={g.d} fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinejoin="round" filter={`url(#${haloId})`} />
+              <path className="sotd-bed-keyline" d={g.d} fill="none" stroke="#000000" strokeOpacity={0.55} strokeWidth={1.8} strokeLinejoin="round" />
+              <path className="sotd-bed-rim" d={g.d} fill="none" stroke="#ffffff" strokeWidth={0.75} strokeLinejoin="round" />
             </g>
           ))}
         </g>
