@@ -7,6 +7,13 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-11-30
+
+### Changed
+- **Hover light is yellower, thinner and faster:** gradient #fff38a → #ffc93a,
+  halo #ffd84a at 1.8 (blur 1.6), rim 0.8, number #ffe45c. The pulse runs
+  0.7 s instead of 1.3 s and swells the halo 1.2 → 2.4 px.
+
 ## [0.53.0] - 2026-11-30
 
 ### Changed

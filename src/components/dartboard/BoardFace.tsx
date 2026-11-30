@@ -72,14 +72,14 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
         </radialGradient>
         {hoverGlow && (
           <filter id={haloId} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.4" />
+            <feGaussianBlur stdDeviation="1.6" />
           </filter>
         )}
         {hoverGlow && (
           /* Yellow at the bull, orange at the double ring — every bed gets its own shade of the same light. */
           <radialGradient id={amberId} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
-            <stop offset="0%" stopColor="#ffe066" />
-            <stop offset="100%" stopColor="#ff8a1f" />
+            <stop offset="0%" stopColor="#fff38a" />
+            <stop offset="100%" stopColor="#ffc93a" />
           </radialGradient>
         )}
       </defs>
@@ -116,8 +116,8 @@ const BoardFace: React.FC<BoardFaceProps> = ({ bed, hoverGlow = false }) => {
           {glows.map(g => (
             <g key={g.key} data-glow={g.key} className={`sotd-bed-glow${hot === g.key ? ' is-on' : ''}`}>
               <path className="sotd-bed-wash" d={g.d} fillRule={g.evenodd ? 'evenodd' : undefined} fill={`url(#${amberId})`} />
-              <path className="sotd-bed-halo" d={g.d} fill="none" stroke="#ff9d2e" strokeWidth={3} strokeLinejoin="round" filter={`url(#${haloId})`} />
-              <path className="sotd-bed-rim" d={g.d} fill="none" stroke={`url(#${amberId})`} strokeWidth={1.3} strokeLinejoin="round" />
+              <path className="sotd-bed-halo" d={g.d} fill="none" stroke="#ffd84a" strokeWidth={1.8} strokeLinejoin="round" filter={`url(#${haloId})`} />
+              <path className="sotd-bed-rim" d={g.d} fill="none" stroke={`url(#${amberId})`} strokeWidth={0.8} strokeLinejoin="round" />
             </g>
           ))}
         </g>

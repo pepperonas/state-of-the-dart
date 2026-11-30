@@ -8,6 +8,14 @@ export interface PublicRelease { version: string; date: string /* YYYY-MM-DD */;
 
 export const PUBLIC_CHANGELOG: PublicRelease[] = [
   {
+    version: '0.54.0',
+    date: '2026-11-30',
+    title: 'A brighter pulse',
+    items: [
+      'The glow under the mouse is now a finer, yellower line that pulses faster.',
+    ],
+  },
+  {
     version: '0.53.0',
     date: '2026-11-30',
     title: 'A warmer glow',
