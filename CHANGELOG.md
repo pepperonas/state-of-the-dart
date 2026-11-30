@@ -7,6 +7,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-11-30
+
+### Changed
+- **Hover light is now yellow to orange and pulses:** the rim is drawn with a
+  radial gradient (yellow at the bull, orange at the double ring), the halo is
+  orange, the number glows gold. While the pointer stays on a bed the halo and
+  the inner wash breathe (1.3 s, alternate, endless); fade-in/out timings are
+  unchanged. Reduced motion: no pulse.
+
 ## [0.52.0] - 2026-11-29
 
 ### Added

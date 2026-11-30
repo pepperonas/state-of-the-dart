@@ -53,4 +53,19 @@ describe('Dartboard hover light', () => {
     const on = css.match(/\.sotd-bed-glow\.is-on \{[^}]*\}/)?.[0] ?? '';
     expect(on).toMatch(/var\(--m3-spring-effects-fast-duration\) var\(--m3-spring-effects-fast\)/);
   });
+
+  it('pulses the halo only while lit, and not under reduced motion', () => {
+    const css = readFileSync(resolve(__dirname, '../../styles/motion.css'), 'utf8');
+    expect(css).toMatch(/\.sotd-bed-glow\.is-on \.sotd-bed-halo \{ animation: sotd-bed-pulse [^;]*infinite alternate;/);
+    expect(css).not.toMatch(/^\.sotd-bed-halo \{[^}]*animation/m);
+    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce) {\n  .sotd-bed-glow'));
+    expect(reduced.slice(0, reduced.indexOf('\n}'))).toMatch(/\.sotd-bed-halo[^}]*animation: none/);
+  });
+
+  it('draws the rim in yellow to orange', () => {
+    const { container } = render(<Dartboard interactive />);
+    const stops = [...container.querySelectorAll('radialGradient[id^="board-amber"] stop')].map(s => s.getAttribute('stop-color'));
+    expect(stops).toEqual(['#ffe066', '#ff8a1f']);
+    expect(container.querySelector('.sotd-bed-rim')!.getAttribute('stroke')).toMatch(/^url\(#board-amber/);
+  });
 });
