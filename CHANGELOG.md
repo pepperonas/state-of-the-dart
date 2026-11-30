@@ -7,6 +7,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-11-30
+
+### Changed
+- **Hover light is a white hairline again, pulsing evenly:** white rim (0.75)
+  on a dark keyline (black 55 %, 1.8) so it reads on cream, black and the
+  rings alike; white halo and wash breathe on one symmetric curve
+  (`cubic-bezier(0.37, 0, 0.63, 1)`, 0.9 s alternate, halo 0.3 → 1,
+  1.6 → 3.4 px). Number glows white. The amber gradient is gone.
+
 ## [0.54.0] - 2026-11-30
 
 ### Changed

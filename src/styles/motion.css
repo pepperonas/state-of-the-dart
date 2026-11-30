@@ -489,25 +489,26 @@ textarea {
   opacity: 1;
   transition: opacity var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast);
 }
-.sotd-bed-wash { fill-opacity: 0.1; }
-/* While the pointer stays, the rim breathes: halo and wash swell and ebb. */
-.sotd-bed-glow.is-on .sotd-bed-halo { animation: sotd-bed-pulse 0.7s var(--m3-ease-standard) infinite alternate; }
-.sotd-bed-glow.is-on .sotd-bed-wash { animation: sotd-bed-wash-pulse 0.7s var(--m3-ease-standard) infinite alternate; }
+.sotd-bed-wash { fill-opacity: 0.08; }
+/* While the pointer stays, the light breathes: symmetric sine-like ease, so swell and ebb take
+   the same time — even, not jumpy. Halo and wash share one clock and stay in step. */
+.sotd-bed-glow.is-on .sotd-bed-halo { animation: sotd-bed-pulse 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+.sotd-bed-glow.is-on .sotd-bed-wash { animation: sotd-bed-wash-pulse 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
 @keyframes sotd-bed-pulse {
-  from { opacity: 0.4; stroke-width: 1.2px; }
-  to   { opacity: 1;   stroke-width: 2.4px; }
+  from { opacity: 0.3; stroke-width: 1.6px; }
+  to   { opacity: 1;   stroke-width: 3.4px; }
 }
 @keyframes sotd-bed-wash-pulse {
-  from { fill-opacity: 0.06; }
-  to   { fill-opacity: 0.2; }
+  from { fill-opacity: 0.04; }
+  to   { fill-opacity: 0.16; }
 }
 .sotd-bed-number {
   transition: fill var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate),
               filter var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate);
 }
 .sotd-bed-number.is-on {
-  fill: #ffe45c;
-  filter: drop-shadow(0 0 1.5px rgb(255 200 40 / 0.95));
+  fill: #ffffff;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.9));
   transition: fill var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast),
               filter var(--m3-spring-effects-fast-duration) var(--m3-spring-effects-fast);
 }

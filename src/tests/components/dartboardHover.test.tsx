@@ -62,10 +62,17 @@ describe('Dartboard hover light', () => {
     expect(reduced.slice(0, reduced.indexOf('\n}'))).toMatch(/\.sotd-bed-halo[^}]*animation: none/);
   });
 
-  it('draws the rim in yellow to orange', () => {
+  it('draws a white hairline on a dark keyline, under it', () => {
     const { container } = render(<Dartboard interactive />);
-    const stops = [...container.querySelectorAll('radialGradient[id^="board-amber"] stop')].map(s => s.getAttribute('stop-color'));
-    expect(stops).toEqual(['#fff38a', '#ffc93a']);
-    expect(container.querySelector('.sotd-bed-rim')!.getAttribute('stroke')).toMatch(/^url\(#board-amber/);
+    const glow = container.querySelector('.sotd-bed-glow')!;
+    expect(glow.querySelector('.sotd-bed-rim')!.getAttribute('stroke')).toBe('#ffffff');
+    expect(glow.querySelector('.sotd-bed-halo')!.getAttribute('stroke')).toBe('#ffffff');
+    const order = [...glow.children].map(c => c.getAttribute('class'));
+    expect(order.indexOf('sotd-bed-keyline')).toBeGreaterThan(-1);
+    expect(order.indexOf('sotd-bed-keyline')).toBeLessThan(order.indexOf('sotd-bed-rim'));
+    const css = readFileSync(resolve(__dirname, '../../styles/motion.css'), 'utf8');
+    // even breathing: one symmetric curve for halo and wash
+    expect(css).toMatch(/sotd-bed-pulse 0\.9s cubic-bezier\(0\.37, 0, 0\.63, 1\)/);
+    expect(css).toMatch(/sotd-bed-wash-pulse 0\.9s cubic-bezier\(0\.37, 0, 0\.63, 1\)/);
   });
 });
