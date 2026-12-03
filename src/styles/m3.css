@@ -85,13 +85,13 @@
   --m3-inverse-primary: #b5124f;
   --m3-scrim: #000000;
 
-  /* Elevation (dark: soft shadows; surfaces also tint via container tokens) */
+  /* Elevation (dark: rich layered shadows + subtle top-edge specular rim for AAA depth) */
   --m3-elevation-0: none;
-  --m3-elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.30), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
-  --m3-elevation-2: 0px 1px 2px rgba(0, 0, 0, 0.30), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
-  --m3-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.30);
-  --m3-elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.15), 0px 2px 3px rgba(0, 0, 0, 0.30);
-  --m3-elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.15), 0px 4px 4px rgba(0, 0, 0, 0.30);
+  --m3-elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.38), 0px 2px 6px 1px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 232, 236, 0.06);
+  --m3-elevation-2: 0px 2px 4px rgba(0, 0, 0, 0.40), 0px 4px 12px 2px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 232, 236, 0.08);
+  --m3-elevation-3: 0px 6px 14px 3px rgba(0, 0, 0, 0.30), 0px 2px 6px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 232, 236, 0.10);
+  --m3-elevation-4: 0px 10px 20px 4px rgba(0, 0, 0, 0.34), 0px 3px 8px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 232, 236, 0.11);
+  --m3-elevation-5: 0px 14px 28px 6px rgba(0, 0, 0, 0.40), 0px 5px 10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 232, 236, 0.12);
 }
 
 /* ----------------------------------------------------------------------------
@@ -154,11 +154,11 @@
   --m3-scrim: #000000;
 
   --m3-elevation-0: none;
-  --m3-elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.10), 0px 1px 3px 1px rgba(0, 0, 0, 0.06);
-  --m3-elevation-2: 0px 1px 2px rgba(0, 0, 0, 0.10), 0px 2px 6px 2px rgba(0, 0, 0, 0.06);
-  --m3-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.08), 0px 1px 3px rgba(0, 0, 0, 0.10);
-  --m3-elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.08), 0px 2px 3px rgba(0, 0, 0, 0.10);
-  --m3-elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.08), 0px 4px 4px rgba(0, 0, 0, 0.10);
+  --m3-elevation-1: 0px 1px 2px rgba(34, 25, 27, 0.08), 0px 2px 6px 1px rgba(34, 25, 27, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --m3-elevation-2: 0px 2px 4px rgba(34, 25, 27, 0.09), 0px 4px 12px 2px rgba(34, 25, 27, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.80);
+  --m3-elevation-3: 0px 6px 14px 3px rgba(34, 25, 27, 0.09), 0px 2px 5px rgba(34, 25, 27, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --m3-elevation-4: 0px 10px 20px 4px rgba(34, 25, 27, 0.10), 0px 3px 6px rgba(34, 25, 27, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --m3-elevation-5: 0px 14px 28px 6px rgba(34, 25, 27, 0.12), 0px 5px 8px rgba(34, 25, 27, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90);
 }
 
 /* ----------------------------------------------------------------------------
@@ -210,22 +210,24 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* The arena (0.46.0): a spotlight from above in the primary, a warm gold glow
-   rising from the floor, the corners falling off into the dark — a stage, not a
-   flat page. Fixed to the viewport so it does not slide with the content. */
+/* The arena (0.46.0+): an overhead stadium spotlight in the primary, a warm
+   gold glow rising from the floor, deep raspberry wings, and a soft vignette
+   so the whole viewport reads like a broadcast stage, not a flat page. */
 .gradient-mesh {
   background:
-    radial-gradient(70% 55% at 50% -10%, color-mix(in srgb, var(--m3-primary) 16%, transparent), transparent 70%),
-    radial-gradient(60% 45% at 100% 110%, color-mix(in srgb, var(--m3-tertiary) 10%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, color-mix(in srgb, var(--m3-primary-container) 22%, transparent), transparent 70%),
-    radial-gradient(120% 100% at 50% 40%, transparent 55%, color-mix(in srgb, var(--m3-surface-container-lowest) 85%, transparent)),
+    radial-gradient(52% 38% at 50% -6%, color-mix(in srgb, var(--m3-primary) 22%, transparent), transparent 68%),
+    radial-gradient(80% 58% at 50% -12%, color-mix(in srgb, var(--m3-primary-container) 28%, transparent), transparent 72%),
+    radial-gradient(58% 46% at 100% 108%, color-mix(in srgb, var(--m3-tertiary) 13%, transparent), transparent 68%),
+    radial-gradient(52% 42% at 0% 102%, color-mix(in srgb, var(--m3-primary-container) 26%, transparent), transparent 70%),
+    radial-gradient(125% 100% at 50% 38%, transparent 52%, color-mix(in srgb, var(--m3-surface-container-lowest) 92%, transparent)),
     var(--m3-surface);
   background-attachment: fixed;
 }
 .modern-light .gradient-mesh {
   background:
-    radial-gradient(70% 55% at 50% -10%, color-mix(in srgb, var(--m3-primary) 9%, transparent), transparent 70%),
-    radial-gradient(60% 45% at 100% 110%, color-mix(in srgb, var(--m3-tertiary-container) 30%, transparent), transparent 70%),
+    radial-gradient(62% 48% at 50% -10%, color-mix(in srgb, var(--m3-primary) 11%, transparent), transparent 70%),
+    radial-gradient(56% 44% at 100% 108%, color-mix(in srgb, var(--m3-tertiary-container) 36%, transparent), transparent 68%),
+    radial-gradient(48% 38% at 0% 100%, color-mix(in srgb, var(--m3-primary-container) 34%, transparent), transparent 72%),
     var(--m3-surface);
   background-attachment: fixed;
 }
@@ -275,6 +277,10 @@ h1:is(.m3-headline-medium, .m3-headline-large) {
      390 px — 36 px cut it to "STATE OF THE DA…", 0.47.0), 48 px on desktop. */
   font-size: clamp(1.75rem, 0.9rem + 3.4vw, 3rem);
   line-height: 1.1;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--m3-primary-container) 45%, transparent);
+}
+.modern-light h1:is(.m3-headline-medium, .m3-headline-large) {
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--m3-primary) 14%, transparent);
 }
 h2:is(.m3-headline-medium, .m3-headline-large) {
   font-size: clamp(1.875rem, 1.65rem + 0.9vw, 2.375rem);
@@ -407,22 +413,48 @@ button.m3-chip {
 .m3-button.m3-full { width: 100%; }
 
 /* Filled */
-.m3-button.m3-filled { background-color: var(--m3-primary); color: var(--m3-on-primary); }
-.m3-button.m3-filled:hover:not(:disabled) { box-shadow: var(--m3-elevation-1); }
+.m3-button.m3-filled {
+  background-color: var(--m3-primary);
+  color: var(--m3-on-primary);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent), var(--m3-elevation-1);
+}
+.m3-button.m3-filled:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent),
+    0 4px 16px -2px color-mix(in srgb, var(--m3-primary) 42%, transparent),
+    var(--m3-elevation-2);
+}
 .m3-button.m3-filled:disabled {
   background-color: color-mix(in srgb, var(--m3-on-surface) 12%, transparent);
   color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent);
+  box-shadow: none;
 }
 /* Tonal */
-.m3-button.m3-tonal { background-color: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
-.m3-button.m3-tonal:hover:not(:disabled) { box-shadow: var(--m3-elevation-1); }
+.m3-button.m3-tonal {
+  background-color: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-on-secondary-container) 12%, transparent);
+}
+.m3-button.m3-tonal:hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-on-secondary-container) 16%, transparent), var(--m3-elevation-1);
+}
 .m3-button.m3-tonal:disabled {
   background-color: color-mix(in srgb, var(--m3-on-surface) 12%, transparent);
   color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent);
+  box-shadow: none;
 }
 /* Tertiary-tonal (expressive accent) */
-.m3-button.m3-accent { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
-.m3-button.m3-accent:hover:not(:disabled) { box-shadow: var(--m3-elevation-1); }
+.m3-button.m3-accent {
+  background-color: var(--m3-tertiary-container);
+  color: var(--m3-on-tertiary-container);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-tertiary) 28%, transparent);
+}
+.m3-button.m3-accent:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--m3-tertiary) 36%, transparent),
+    0 4px 16px -2px color-mix(in srgb, var(--m3-tertiary) 32%, transparent),
+    var(--m3-elevation-1);
+}
 /* Elevated */
 .m3-button.m3-elevated {
   background-color: var(--m3-surface-container-low);
@@ -503,14 +535,24 @@ button.m3-chip {
   background-color: var(--m3-surface-container-low);
   color: var(--m3-on-surface);
   transition: box-shadow var(--m3-duration-medium) var(--m3-easing-standard),
-              transform var(--m3-duration-medium) var(--m3-easing-emphasized),
+              border-color var(--m3-duration-short) var(--m3-easing-standard),
+              transform var(--m3-spring-spatial-fast-duration, var(--m3-duration-medium)) var(--m3-spring-spatial-fast, var(--m3-easing-emphasized)),
               background-color var(--m3-duration-short) var(--m3-easing-standard);
 }
-.m3-card.m3-elevated { box-shadow: var(--m3-elevation-1); }
-.m3-card.m3-filled { background-color: var(--m3-surface-container-highest); }
+.m3-card.m3-elevated {
+  box-shadow: var(--m3-elevation-1);
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 42%, transparent);
+}
+.m3-card.m3-filled {
+  background-color: var(--m3-surface-container-highest);
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 28%, transparent);
+}
 .m3-card.m3-outlined { background-color: var(--m3-surface); border: 1px solid var(--m3-outline-variant); }
 .m3-card.m3-interactive { cursor: pointer; }
-.m3-card.m3-interactive:hover { box-shadow: var(--m3-elevation-2); }
+.m3-card.m3-interactive:hover {
+  box-shadow: var(--m3-elevation-2);
+  border-color: color-mix(in srgb, var(--m3-primary) 34%, var(--m3-outline-variant));
+}
 .m3-card.m3-interactive:active { transform: scale(0.985); }
 
 /* ---- 7e. TEXT FIELD (outlined) ------------------------------------------- */
@@ -775,9 +817,9 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
 .m3-scrim {
   position: fixed;
   inset: 0;
-  background-color: color-mix(in srgb, var(--m3-scrim) 50%, transparent);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background-color: color-mix(in srgb, var(--m3-scrim) 58%, transparent);
+  backdrop-filter: blur(8px) saturate(1.15);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -792,7 +834,8 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
   border-radius: var(--m3-shape-xl);
   background-color: var(--m3-surface-container-high);
   color: var(--m3-on-surface);
-  box-shadow: var(--m3-elevation-3);
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 55%, transparent);
+  box-shadow: var(--m3-elevation-4);
   padding: 1.5rem;
 }
 
@@ -978,12 +1021,25 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
 .sotd-input-action { border: 0; }
 .sotd-key {
   border-radius: var(--m3-shape-md);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--m3-on-surface) 10%, transparent),
+    0 2px 0 color-mix(in srgb, var(--m3-surface-container-lowest) 75%, transparent);
   transition:
     border-radius var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
+    box-shadow var(--m3-dur-short-2, 100ms) var(--m3-easing-standard),
+    transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
     background-color var(--m3-duration-short) var(--m3-easing-standard),
     color var(--m3-duration-short) var(--m3-easing-standard);
 }
-.sotd-key:active:not(:disabled) { border-radius: var(--m3-shape-xl); }
+.modern-light .sotd-key {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 0 color-mix(in srgb, var(--m3-outline-variant) 55%, transparent);
+}
+.sotd-key:active:not(:disabled) {
+  border-radius: var(--m3-shape-xl);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, black 22%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   .sotd-key:active:not(:disabled) { border-radius: var(--m3-shape-md); }
 }
@@ -1012,7 +1068,8 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
   border-radius: var(--m3-shape-xl) var(--m3-shape-xl) 0 0;
   background-color: var(--m3-surface-container-low);
   color: var(--m3-on-surface);
-  box-shadow: var(--m3-elevation-3);
+  border-top: 1px solid color-mix(in srgb, var(--m3-outline-variant) 55%, transparent);
+  box-shadow: var(--m3-elevation-4);
   padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
 }
 
@@ -1042,7 +1099,9 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
   font-synthesis: none;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
-  text-shadow: 0 0.06em 0 var(--sotd-numeral-shadow, color-mix(in srgb, var(--m3-primary-container) 80%, black));
+  text-shadow:
+    0 0.06em 0 var(--sotd-numeral-shadow, color-mix(in srgb, var(--m3-primary-container) 85%, black)),
+    0 0 0.28em color-mix(in srgb, var(--m3-primary) 22%, transparent);
   transform-origin: 0% 85%;
 }
 .modern-light .sotd-numeral {
@@ -1072,4 +1131,138 @@ button:where(.m3-select-trigger:disabled)             { color: var(--m3-on-surfa
 .sotd-turn-ring { animation: sotd-turn-ring 1.8s var(--m3-easing-standard) 1.1s 1 both; z-index: 3; }
 @media (prefers-reduced-motion: reduce) {
   .sotd-turn-ring { animation: none; }
+}
+
+/* ═══ AAA Expressive Polish Utilities ════════════════════════════════════════
+   Token-backed surface accents, HUD telemetry wells, frosted navigation,
+   and stage-lit hero cards. Zero layout changes; theme-aware in both dark
+   and light schemes. */
+
+/* MainMenu hero CTA: diagonal stage sheen + luminous primary aura on hover. */
+.sotd-hero-cta {
+  background-image:
+    radial-gradient(85% 120% at 96% 8%, color-mix(in srgb, var(--m3-tertiary) 26%, transparent), transparent 62%),
+    linear-gradient(135deg, color-mix(in srgb, #ffffff 16%, transparent) 0%, transparent 48%, color-mix(in srgb, black 12%, transparent) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--m3-primary) 40%, transparent),
+    var(--m3-elevation-2);
+  transition:
+    box-shadow var(--m3-duration-medium) var(--m3-easing-standard),
+    transform var(--m3-spring-spatial-fast-duration, 349ms) var(--m3-spring-spatial-fast, var(--m3-easing-emphasized));
+}
+.sotd-hero-cta:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 34%, transparent),
+    0 14px 34px -6px color-mix(in srgb, var(--m3-primary) 52%, transparent),
+    var(--m3-elevation-3);
+}
+.modern-light .sotd-hero-cta {
+  background-image:
+    radial-gradient(85% 120% at 96% 8%, color-mix(in srgb, var(--m3-tertiary-container) 30%, transparent), transparent 62%),
+    linear-gradient(135deg, color-mix(in srgb, #ffffff 18%, transparent) 0%, transparent 52%, color-mix(in srgb, black 8%, transparent) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 32%, transparent),
+    0 8px 22px -6px color-mix(in srgb, var(--m3-primary) 34%, transparent),
+    var(--m3-elevation-2);
+}
+
+/* HUD telemetry wells inside HeroCard (Average, Darts, Legs, Sets). */
+.sotd-hud-tile {
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 42%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-on-surface) 7%, transparent);
+}
+.modern-light .sotd-hud-tile {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Checkout route banner + individual dart target chips. */
+.sotd-checkout-banner {
+  border: 1px solid color-mix(in srgb, var(--m3-success) 38%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--m3-success) 22%, transparent),
+    0 0 18px -6px color-mix(in srgb, var(--m3-success) 32%, transparent);
+}
+.sotd-checkout-chip {
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--m3-on-surface) 10%, transparent),
+    0 1px 2px color-mix(in srgb, black 24%, transparent);
+}
+
+/* Won leg pips: subtle golden glow in dark mode. */
+.sotd-pip-on {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--m3-tertiary) 55%, transparent);
+}
+.modern-light .sotd-pip-on {
+  box-shadow: 0 0 4px color-mix(in srgb, var(--m3-tertiary) 28%, transparent);
+}
+
+/* Rank stripe on PlayerRow: crisp vertical bar with a soft edge glow. */
+.sotd-rank-stripe {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rank-color) 48%, transparent);
+}
+
+/* Up-next PlayerRow: subtle primary rim aura so next thrower pops at a glance. */
+.sotd-row-next {
+  box-shadow:
+    0 0 0 1px var(--m3-primary),
+    0 0 18px -6px color-mix(in srgb, var(--m3-primary) 35%, transparent);
+}
+
+/* Frosted M3 navigation surfaces (bottom bar & rail). */
+.sotd-nav-bar {
+  background-color: color-mix(in srgb, var(--m3-surface-container) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-top: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
+}
+.sotd-nav-rail {
+  background-color: color-mix(in srgb, var(--m3-surface-container) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-right: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
+}
+.sotd-nav-pill {
+  transition:
+    width var(--m3-spring-spatial-fast-duration, 349ms) var(--m3-spring-spatial-fast, var(--m3-easing-emphasized)),
+    background-color var(--m3-duration-short) var(--m3-easing-standard),
+    box-shadow var(--m3-duration-short) var(--m3-easing-standard);
+}
+.sotd-nav-pill--active {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--m3-on-secondary-container) 16%, transparent),
+    0 2px 10px -2px color-mix(in srgb, var(--m3-primary) 26%, transparent);
+}
+
+/* Icon badge sheen inside PageShell headers and MainMenu tiles. */
+.sotd-icon-badge {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 18%, transparent), var(--m3-elevation-1);
+}
+
+/* Landing screenshot frames: sleek dark-glass broadcast bezel. */
+.sotd-showcase-frame {
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 48%, transparent);
+  box-shadow: var(--m3-elevation-3);
+}
+
+/* HeroMoment 180 / Checkout knockout numeral glow. */
+.sotd-hero-moment-numeral {
+  text-shadow:
+    0 0.06em 0 color-mix(in srgb, var(--m3-on-tertiary-container) 35%, black),
+    0 0 0.35em color-mix(in srgb, var(--m3-tertiary) 60%, transparent),
+    0 0 0.7em color-mix(in srgb, var(--m3-primary) 35%, transparent);
+}
+
+/* Confirm visit button: crisp tactile sheen. */
+.sotd-confirm-btn {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent),
+    var(--m3-elevation-1);
+}
+.sotd-confirm-btn:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent),
+    0 4px 16px -2px color-mix(in srgb, var(--m3-primary) 42%, transparent),
+    var(--m3-elevation-2);
 }

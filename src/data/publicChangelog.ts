@@ -8,6 +8,16 @@ export interface PublicRelease { version: string; date: string /* YYYY-MM-DD */;
 
 export const PUBLIC_CHANGELOG: PublicRelease[] = [
   {
+    version: '0.56.0',
+    date: '2026-12-03',
+    title: 'AAA Material 3 Expressive polish',
+    items: [
+      'Richer arena stage lighting, tactile top-edge highlights on cards, buttons and keycaps, frosted navigation surfaces, and true M3 Expressive spring physics across controls.',
+      'Tournament dartboard finish with radial-lit surround bevel, dual-stroke metallic spider wire and embossed numbers.',
+      'Upgraded in-game HUD with glowing leg pips, framed stat wells, luminous checkout chips, and a layered starburst flash for 180s and checkouts.',
+    ],
+  },
+  {
     version: '0.55.0',
     date: '2026-11-30',
     title: 'A precise white pulse',

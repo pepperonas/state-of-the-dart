@@ -43,10 +43,10 @@ const AppNavigation: React.FC = () => {
         }`}
       >
           <>
-            {/* M3 active indicator: a pill behind the icon that widens in. */}
+            {/* M3 active indicator: a pill behind the icon that widens in on a spring. */}
             <span
-              className={`grid place-items-center h-8 rounded-m3-full transition duration-300 ${
-                isActive ? 'w-16 bg-secondary-container text-on-secondary-container' : 'w-12 group-hover:bg-surface-container-highest'
+              className={`sotd-nav-pill grid place-items-center h-8 rounded-m3-full ${
+                isActive ? 'sotd-nav-pill--active w-16 bg-secondary-container text-on-secondary-container' : 'w-12 group-hover:bg-surface-container-highest'
               }`}
             >
               <Icon size={22} aria-hidden="true" />
@@ -61,13 +61,13 @@ const AppNavigation: React.FC = () => {
     <>
       <nav
         aria-label={t('nav.label')}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 flex bg-surface-container shadow-m3-2 pb-[env(safe-area-inset-bottom)]"
+        className="sotd-nav-bar md:hidden fixed bottom-0 inset-x-0 z-40 flex shadow-m3-2 pb-[env(safe-area-inset-bottom)]"
       >
         {item('bar')}
       </nav>
       <nav
         aria-label={t('nav.label')}
-        className="hidden md:flex fixed left-0 inset-y-0 z-40 w-20 flex-col items-center gap-3 pt-8 pb-4 bg-surface-container"
+        className="sotd-nav-rail hidden md:flex fixed left-0 inset-y-0 z-40 w-20 flex-col items-center gap-3 pt-8 pb-4"
       >
         {item('rail')}
         {/* Report actions at the foot of the rail — never over the content (0.43.0). */}

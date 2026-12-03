@@ -93,7 +93,7 @@ const PageShell: React.FC<PageShellProps> = ({
             )}
             <div className="flex items-center gap-3 min-w-0 min-h-12">
               {icon && (
-                <span className="w-12 h-12 rounded-m3-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span className="sotd-icon-badge w-12 h-12 rounded-m3-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
                   {icon}
                 </span>
               )}

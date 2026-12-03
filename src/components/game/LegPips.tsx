@@ -26,7 +26,7 @@ const LegPips: React.FC<LegPipsProps> = ({ won, total, tone = 'surface', size = 
   return (
     <div aria-hidden="true" data-testid="legs-pips" className={`flex gap-1 min-w-0 ${size === 'md' ? 'flex-1' : ''} ${className}`}>
       {Array.from({ length: total }, (_, i) => (
-        <span key={i} data-on={i < won ? 'true' : undefined} className={`${pip} rounded-m3-full transition-colors ${i < won ? on : off}`} />
+        <span key={i} data-on={i < won ? 'true' : undefined} className={`${pip} rounded-m3-full transition-colors ${i < won ? `${on} sotd-pip-on` : off}`} />
       ))}
     </div>
   );

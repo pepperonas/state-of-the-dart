@@ -80,7 +80,7 @@ const Screen: React.FC<{ id: keyof typeof SCREENS }> = ({ id }) => {
   const { t } = useTranslation();
   const s = SCREENS[id];
   return (
-    <figure className="rounded-m3-xl bg-surface-container overflow-hidden">
+    <figure className="sotd-showcase-frame rounded-m3-xl bg-surface-container overflow-hidden">
       <img src={s.src} width={s.w} height={s.h} loading="lazy" decoding="async"
         alt={t(`landing.screen_${id}_alt`)} className="block w-full h-auto" />
       <figcaption className="p-4 m3-body-medium text-on-surface-variant">
@@ -119,7 +119,7 @@ const Landing: React.FC = () => {
         <section className="max-w-6xl mx-auto px-4 pt-8 pb-14 md:pt-14 md:pb-20">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 lg:gap-12 items-center">
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-m3-full bg-tertiary-container text-on-tertiary-container m3-label-large mb-5">
+              <span className="sotd-icon-badge inline-flex items-center gap-2 px-3 py-1 rounded-m3-full bg-tertiary-container text-on-tertiary-container m3-label-large mb-5">
                 <Smartphone size={16} aria-hidden="true" />
                 {t('landing.hero_badge')}
               </span>
@@ -157,8 +157,8 @@ const Landing: React.FC = () => {
           <p className="m3-body-large text-on-surface-variant mb-8 max-w-2xl">{t('landing.modes_body')}</p>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {MODES.map(m => (
-              <li key={m.key} className="rounded-m3-xl bg-surface-container p-5">
-                <span className={`w-11 h-11 rounded-m3-md flex items-center justify-center mb-3 ${TONE[m.tone]}`}>
+              <li key={m.key} className="m3-card m3-elevated rounded-m3-xl bg-surface-container p-5">
+                <span className={`sotd-icon-badge w-11 h-11 rounded-m3-md flex items-center justify-center mb-3 ${TONE[m.tone]}`}>
                   <m.icon size={22} aria-hidden="true" />
                 </span>
                 <h3 className="m3-title-large text-on-surface mb-1">{t(`landing.mode_${m.key}_title`)}</h3>
@@ -175,7 +175,7 @@ const Landing: React.FC = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
             {FEATURES.map(f => (
               <div key={f.key} className="flex gap-4">
-                <span className={`shrink-0 w-11 h-11 rounded-m3-md flex items-center justify-center ${TONE[f.tone]}`}>
+                <span className={`sotd-icon-badge shrink-0 w-11 h-11 rounded-m3-md flex items-center justify-center ${TONE[f.tone]}`}>
                   <f.icon size={22} aria-hidden="true" />
                 </span>
                 <div>

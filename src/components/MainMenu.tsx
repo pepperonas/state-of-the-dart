@@ -147,23 +147,39 @@ const MainMenu: React.FC = () => {
         <div className={`grid gap-4 mb-4 ${resumableMatchCount > 0 ? 'md:grid-cols-[2fr_1fr]' : ''}`}>
           <motion.button
             {...staggerChild(staggerIndex++)}
+            whileHover={{ y: -2, scale: 1.005 }}
             whileTap={{ scale: 0.98 }}
             transition={springSpatialFast}
             onClick={() => navigate(lastPlayers.length > 0 ? '/game?new=1&quick=1' : '/game?new=1')}
-            className="m3-state-layer text-left p-6 rounded-m3-xl bg-primary text-on-primary shadow-m3-2 relative overflow-hidden"
+            className="sotd-hero-cta m3-state-layer text-left p-6 rounded-m3-xl bg-primary text-on-primary shadow-m3-2 relative overflow-hidden"
           >
+            {/* Subtle decorative dartboard-ring watermark — purely atmospheric */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 160 160"
+              className="pointer-events-none absolute -right-8 -bottom-10 w-44 h-44 opacity-15"
+              fill="none"
+              stroke="currentColor"
+            >
+              <circle cx="80" cy="80" r="68" strokeWidth="2" />
+              <circle cx="80" cy="80" r="46" strokeWidth="1.5" />
+              <circle cx="80" cy="80" r="24" strokeWidth="1.5" />
+              <circle cx="80" cy="80" r="7" fill="currentColor" stroke="none" />
+              <line x1="80" y1="8" x2="80" y2="152" strokeWidth="1" />
+              <line x1="8" y1="80" x2="152" y2="80" strokeWidth="1" />
+            </svg>
             <span className="flex items-center gap-5">
-              <span className="shrink-0 w-16 h-16 rounded-m3-lg bg-[color-mix(in_srgb,var(--m3-on-primary)_16%,transparent)] grid place-items-center">
+              <span className="sotd-icon-badge shrink-0 w-16 h-16 rounded-m3-lg bg-[color-mix(in_srgb,var(--m3-on-primary)_16%,transparent)] grid place-items-center">
                 <Play size={32} aria-hidden="true" />
               </span>
               <span className="min-w-0">
                 <span className="block m3-headline-small m3-emphasized">
                   {lastPlayers.length > 0 ? t('home.rematch') : t('home.new_game')}
                 </span>
-                <span className="block m3-body-large opacity-90 truncate">
+                <span className="block m3-body-large truncate">
                   {lastPlayers.length > 0 ? lastPlayers.map(p => p.name).join(' vs. ') : t('menu.quick_match_desc')}
                 </span>
-                <span className="block m3-label-large opacity-80 mt-1">{settingsLine}</span>
+                <span className="block m3-label-large mt-1">{settingsLine}</span>
               </span>
             </span>
           </motion.button>
@@ -171,6 +187,7 @@ const MainMenu: React.FC = () => {
           {resumableMatchCount > 0 && (
             <motion.button
               {...staggerChild(staggerIndex++)}
+              whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={springSpatialFast}
               onClick={() => navigate('/resume')}
@@ -210,7 +227,10 @@ const MainMenu: React.FC = () => {
 
         {sections.map(section => (
           <section key={section.id} className="mb-8" aria-labelledby={`sec-${section.id}`}>
-            <h2 id={`sec-${section.id}`} className="m3-title-medium text-on-surface-variant mb-3">{section.title}</h2>
+            <h2 id={`sec-${section.id}`} className="flex items-center gap-2.5 m3-title-medium text-on-surface-variant mb-3">
+              <span aria-hidden="true" className="w-1.5 h-4 rounded-m3-full bg-primary shrink-0" />
+              {section.title}
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {section.items.map((item, i) => {
                 const LucideIcon = typeof item.icon === 'string' ? null : item.icon;
@@ -227,7 +247,7 @@ const MainMenu: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className={`flex-shrink-0 w-12 h-12 rounded-m3-lg flex items-center justify-center ${TONE_CHIP[item.tone]}`}>
+                      <div className={`sotd-icon-badge flex-shrink-0 w-12 h-12 rounded-m3-lg flex items-center justify-center ${TONE_CHIP[item.tone]}`}>
                         {LucideIcon
                           ? <LucideIcon size={24} aria-hidden="true" />
                           : <Icon name={item.icon as IconName} size={24} />}

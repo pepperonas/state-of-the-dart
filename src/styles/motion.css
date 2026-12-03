@@ -338,25 +338,33 @@
    no rule below changes a colour, a size or a layout.
    -------------------------------------------------------------------------- */
 
-/* Buttons already morph their corners on press (m3.css). Add the scale dip so
-   the press is felt on touch, where there is no hover to confirm the target. */
-.m3-button:active:not(:disabled) { transform: scale(0.97); }
+/* Buttons already morph their corners on press (m3.css). Upgrade to true M3
+   Expressive fast spatial spring so the shape morph + scale dip snap with real
+   tactile mass. */
+.m3-button {
+  transition:
+    box-shadow var(--m3-dur-short-4) var(--m3-ease-standard),
+    background-color var(--m3-dur-short-4) var(--m3-ease-standard),
+    border-radius var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
+    transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast);
+}
+.m3-button:active:not(:disabled) { transform: scale(0.965); }
 
-/* Icon buttons had no press feedback at all — only a colour change. */
+/* Icon buttons: crisp spring press + subtle corner response. */
 .m3-icon-button {
   transition: background-color var(--m3-dur-short-4) var(--m3-ease-standard),
               color var(--m3-dur-short-4) var(--m3-ease-standard),
-              transform var(--m3-dur-short-3) var(--m3-ease-spring-soft);
+              transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast);
 }
 .m3-icon-button:active:not(:disabled) { transform: scale(0.88); }
 
-/* FAB: the expressive corner morph plus a dip. */
+/* FAB: the expressive corner morph plus a springy dip. */
 .m3-fab {
   transition: box-shadow var(--m3-dur-short-4) var(--m3-ease-standard),
-              border-radius var(--m3-dur-medium-2) var(--m3-ease-emphasized),
-              transform var(--m3-dur-short-3) var(--m3-ease-spring-soft);
+              border-radius var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
+              transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast);
 }
-.m3-fab:active { border-radius: var(--m3-shape-md); transform: scale(0.95); }
+.m3-fab:active { border-radius: var(--m3-shape-md); transform: scale(0.94); }
 
 /* Chips: springy press + a corner morph on selection, so picking a filter reads
    as a state change rather than a recolour. */
@@ -364,11 +372,14 @@
   transition: background-color var(--m3-dur-short-4) var(--m3-ease-standard),
               border-color var(--m3-dur-short-4) var(--m3-ease-standard),
               color var(--m3-dur-short-4) var(--m3-ease-standard),
-              border-radius var(--m3-dur-medium-2) var(--m3-ease-emphasized),
-              transform var(--m3-dur-short-3) var(--m3-ease-spring-soft);
+              border-radius var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
+              transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast);
 }
 .m3-chip:active { transform: scale(0.95); }
-.m3-chip.m3-selected { border-radius: var(--m3-shape-full); }
+.m3-chip.m3-selected {
+  border-radius: var(--m3-shape-full);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-on-secondary-container) 16%, transparent);
+}
 
 /* Interactive cards lift toward the pointer; touch gets the press dip only. */
 @media (hover: hover) and (pointer: fine) {
@@ -503,6 +514,7 @@ textarea {
   to   { fill-opacity: 0.16; }
 }
 .sotd-bed-number {
+  filter: drop-shadow(0 0.7px 0.8px rgb(0 0 0 / 0.75));
   transition: fill var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate),
               filter var(--m3-dur-xlong-1) var(--m3-ease-standard-accelerate);
 }
@@ -550,7 +562,8 @@ textarea {
   transform: translateX(calc(var(--m3-seg-index, 0) * (100% + var(--m3-seg-gap))));
   border-radius: inherit;
   background-color: var(--m3-seg-fill, var(--m3-secondary-container));
-  transition: transform var(--m3-dur-medium-2) var(--m3-ease-emphasized),
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3-on-secondary-container) 16%, transparent), var(--m3-elevation-1);
+  transition: transform var(--m3-spring-spatial-fast-duration) var(--m3-spring-spatial-fast),
               background-color var(--m3-dur-short-4) var(--m3-ease-standard);
   pointer-events: none;
   z-index: 0;

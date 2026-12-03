@@ -83,9 +83,9 @@ const PlayerRow: React.FC<PlayerRowProps> = ({
       style={{ borderRadius: 'var(--m3-shape-lg)', ...(rank ? { '--rank-color': `var(--m3-rank-${rankTone(rank)})` } : {}) } as React.CSSProperties}
       data-density={density}
       data-next={isNext ? 'true' : undefined}
-      className={`relative m3-card bg-surface-container overflow-hidden ${isNext ? 'ring-1 ring-[var(--m3-primary)]' : ''}`}
+      className={`relative m3-card bg-surface-container overflow-hidden ${isNext ? 'sotd-row-next' : ''}`}
     >
-      {rank && <span aria-hidden="true" className="absolute left-0 inset-y-0 w-1.5 bg-[var(--rank-color)]" />}
+      {rank && <span aria-hidden="true" className="sotd-rank-stripe absolute left-0 inset-y-0 w-1.5 bg-[var(--rank-color)]" />}
       <motion.div
         layout="position"
         layoutDependency={turnKey}

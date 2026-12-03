@@ -65,7 +65,7 @@ const NUMBER_SIZE: Record<HeroSize, string> = {
 };
 
 /** Stat tile: a tonal well, a quiet label, a big number (like the score above). */
-const TILE = 'flex flex-col bg-surface-container-highest rounded-m3-md px-3 py-2.5 min-w-0';
+const TILE = 'sotd-hud-tile flex flex-col bg-surface-container-highest rounded-m3-md px-3 py-2.5 min-w-0';
 const TILE_LABEL = 'm3-label-small uppercase tracking-wider text-on-surface-variant truncate';
 const TILE_VALUE = 'block mt-1 m3-headline-small font-semibold text-on-surface tabular-nums leading-none';
 
@@ -255,7 +255,7 @@ const HeroCard: React.FC<HeroCardProps> = ({
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={springSpatialDefault}
-          className="flex items-center gap-2 mt-3 px-3 py-2 rounded-m3-md bg-success-container text-on-success-container"
+          className="sotd-checkout-banner flex items-center gap-2 mt-3 px-3 py-2 rounded-m3-md bg-success-container text-on-success-container"
         >
           <span className="m3-label-medium uppercase tracking-wide">{t('score_input.checkout')}</span>
           <span className="flex gap-1.5 ml-auto">
@@ -266,7 +266,7 @@ const HeroCard: React.FC<HeroCardProps> = ({
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={springSpatialFast}
-                className="px-2 py-0.5 rounded-m3-sm bg-surface text-on-surface m3-label-large tabular-nums"
+                className="sotd-checkout-chip px-2 py-0.5 rounded-m3-sm bg-surface text-on-surface m3-label-large tabular-nums"
               >
                 {d}
               </motion.span>

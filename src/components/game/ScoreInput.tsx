@@ -747,7 +747,7 @@ const ScoreInput: React.FC<ScoreInputProps> = ({
           title={isEditingThrow && !awaitingNextPlayer ? t('game.confirm_correction') : undefined}
           onClick={awaitingNextPlayer ? onNextPlayer : (commitsTyped || setsDart) ? () => handleNumpadClick('enter') : onConfirm}
           disabled={!awaitingNextPlayer && !commitsTyped && !setsDart && currentThrow.length === 0}
-          className={`sotd-input-action min-w-0 min-h-[48px] flex items-center justify-center gap-1 p-3 rounded-m3-full disabled:opacity-30 disabled:cursor-not-allowed transition font-bold shadow-m3-1 ${
+          className={`sotd-input-action sotd-confirm-btn min-w-0 min-h-[48px] flex items-center justify-center gap-1 p-3 rounded-m3-full disabled:opacity-30 disabled:cursor-not-allowed transition font-bold shadow-m3-1 ${
             isCheckout
               ? 'bg-success text-on-success sotd-ring-pulse'
               : isEditingThrow

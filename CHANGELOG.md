@@ -7,6 +7,16 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-03
+
+### Changed
+- **Material 3 Expressive & AAA visual polish (base design preserved):**
+  - **Arena & elevation:** deeper overhead spotlight and ambient stage glow on `.gradient-mesh`, multi-layered elevation shadows with top-edge specular highlights (`--m3-elevation-1…5`) in dark and light themes, frosted `backdrop-blur` dialogs/sheets/navigation (`.sotd-nav-bar`, `.sotd-nav-rail`).
+  - **Expressive springs:** buttons, icon buttons, FABs, chips, navigation active pills and segmented indicators now morph and slide on the generated `--m3-spring-spatial-fast` spring tokens.
+  - **Dartboard realism:** radial-lit tournament surround with outer metallic bevel, recessed rim around the double wire, dual-stroke metallic spider wire and subtle drop shadows on the wire numbers.
+  - **In-game AAA HUD:** broadcast glow on `.sotd-numeral`, framed stat telemetry wells (`.sotd-hud-tile`), luminous checkout banner + keycap dart chips, golden glow on won leg pips, glowing rank stripe & up-next aura on `PlayerRow`, tactile keycap depth on `.sotd-key`, and a layered stage-flash + counter-rotating outer starburst on `HeroMoment` (180 / checkouts).
+  - **Main Menu, PageShell & Landing:** stage-lit hero CTA card with subtle dartboard-ring watermark (`.sotd-hero-cta`), section accent bars, specular icon badges (`.sotd-icon-badge`), and framed screenshot showcases (`.sotd-showcase-frame`).
+
 ## [0.55.0] - 2026-11-30
 
 ### Changed
